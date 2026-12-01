@@ -45,9 +45,9 @@
         <div>
             <label>Akreditasi Jurusan</label><br>
             <select name="akreditasi">
-            <option value="">-- Pilih Akreditasi --</option>
-            <option value="Unggul" {{ old('akreditasi', $jurusan->akreditasi) == 'Unggul' ? 'selected' : '' }}>Unggul</option>
-            <option value="Terakreditasi" {{ old('akreditasi', $jurusan->akreditasi) == 'Terakreditasi' ? 'selected' : '' }}>Terakreditasi</option>
+                <option value="">-- Pilih Akreditasi --</option>
+                <option value="Unggul" {{ old('akreditasi') == 'Unggul' ? 'selected' : '' }}>Unggul</option>
+                <option value="Terakreditasi" {{ old('akreditasi') == 'Terakreditasi' ? 'selected' : '' }}>Terakreditasi</option>
             </select>
             @error('akreditasi')
                 <p style="color:red">{{ $message }}</p>
