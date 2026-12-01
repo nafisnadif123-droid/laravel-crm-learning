@@ -12,13 +12,11 @@ public function index()
         return view('matakuliah.index', compact('matakuliahs'));
     }
 
-    // Soal 2: Menampilkan form tambah data
     public function create()
     {
         return view('matakuliah.create');
     }
 
-    // Soal 2: Memvalidasi dan menyimpan data baru
     public function store(Request $request)
     {
         $request->validate([
@@ -37,7 +35,6 @@ public function index()
             ->with('success', 'Data mata kuliah berhasil ditambahkan.');
     }
 
-    // Soal 4: Menampilkan detail satu mata kuliah berdasarkan ID
     public function show($id)
     {
         $matakuliah = Matakuliah::findOrFail($id);

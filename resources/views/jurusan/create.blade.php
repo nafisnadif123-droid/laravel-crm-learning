@@ -9,6 +9,7 @@
 
     <form action="{{ route('jurusan.store') }}" method="POST">
         @csrf
+
         <div>
             <label>Kode Jurusan</label><br>
             <input type="text" name="kode" value="{{ old('kode') }}">
@@ -17,6 +18,7 @@
             @enderror
         </div>
         <br>
+
         <div>
             <label>Nama Jurusan</label><br>
             <input type="text" name="nama" value="{{ old('nama') }}">
@@ -25,8 +27,9 @@
             @enderror
         </div>
         <br>
+
         <button type="submit">Simpan</button>
-        <a href="{{ route('jurusan.index') }}"> <button type="button">Kembali</button></a>
+        <a href="{{ route('jurusan.index') }}">Batal</a>
     </form>
 </body>
 </html>

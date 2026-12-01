@@ -2,18 +2,20 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>@yield('title', 'Toko Praktikum')</title>
-    @stack('styles')
+    <title>@yield('title', 'Perpustakaan Kampus')</title>
 </head>
 <body>
-    @include('partials.navbar')
+    <nav>
+        <a href="{{ route('buku.index') }}">Daftar Buku</a> |
+        <a href="{{ route('buku.create') }}">Tambah Buku</a>
+    </nav>
+    <hr>
 
     <main>
         @yield('content')
     </main>
 
-    <footer>&copy; {{ date('Y') }} Toko Praktikum</footer>
-
-    @stack('scripts')
+    <hr>
+    <footer>&copy; {{ date('Y') }} Praktikum Framework</footer>
 </body>
 </html>

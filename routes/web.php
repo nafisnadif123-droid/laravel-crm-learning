@@ -6,6 +6,8 @@ use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\BukuController;
+use App\Http\Controllers\BeritaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -98,6 +100,12 @@ Route::post('/jurusan', [JurusanController::class, 'store'])
 Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
     ->name('jurusan.show');
 
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');
+
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
     ->name('matakuliah.index');
 
@@ -109,6 +117,26 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
 
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->name('matakuliah.show');
+
+Route::redirect('/', '/buku');
+
+Route::prefix('buku')->name('buku.')->group(function () {
+    Route::get('/', [BukuController::class, 'index'])->name('index');
+    Route::get('/create', [BukuController::class, 'create'])->name('create');
+    Route::post('/', [BukuController::class, 'store'])->name('store');
+    Route::get('/{id}', [BukuController::class, 'show'])
+        ->whereNumber('id')
+        ->name('show');
+});
+
+Route::get('/berita', [BeritaController::class, 'index'])
+    ->name('berita.index');
+
+Route::get('/berita/create', [BeritaController::class, 'create'])
+    ->name('berita.create');
+
+Route::post('/berita', [BeritaController::class, 'store'])
+    ->name('berita.store');
 
 Route::fallback(function () {
     return response('Maaf, halaman yang Anda cari tidak tersedia.', 404);

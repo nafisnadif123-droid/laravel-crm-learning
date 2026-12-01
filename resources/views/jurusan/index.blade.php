@@ -22,6 +22,7 @@
                 <th>Kode</th>
                 <th>Nama Jurusan</th>
                 <th>Dibuat</th>
+                <th>Informasi</th>
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -35,13 +36,18 @@
                     <td>
                         <a href="{{ route('jurusan.show', $jurusan->id) }}">Detail</a>
                     </td>
+                    <td>
+                        <a href="{{ route('jurusan.edit', $jurusan->id) }}">Ubah</a>
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">Belum ada data jurusan.</td>
+                    <td colspan="6">Belum ada data jurusan.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
+    <p>Jumlah data jurusan: {{ $jurusans->count() }}</p>
 </body>
 </html>
