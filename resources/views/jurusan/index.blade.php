@@ -21,6 +21,9 @@
                 <th>No</th>
                 <th>Kode</th>
                 <th>Nama Jurusan</th>
+                <th>Jenjang</th>
+                <th>Akreditasi</th>
+                <th>Keterangan</th>
                 <th>Dibuat</th>
                 <th>Informasi</th>
                 <th>Aksi</th>
@@ -32,6 +35,9 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $jurusan->kode }}</td>
                     <td>{{ $jurusan->nama }}</td>
+                    <td>{{ $jurusan->jenjang ?? '-' }}</td>
+                    <td>{{ $jurusan->akreditasi ?? '-' }}</td>
+                    <td>{{ $jurusan->keterangan ?? '-' }}</td>
                     <td>{{ $jurusan->created_at->format('d-m-Y H:i') }}</td>
                     <td>
                         <a href="{{ route('jurusan.show', $jurusan->id) }}">Detail</a>
@@ -42,7 +48,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6">Belum ada data jurusan.</td>
+                    <td colspan="9">Belum ada data jurusan.</td>
                 </tr>
             @endforelse
         </tbody>
